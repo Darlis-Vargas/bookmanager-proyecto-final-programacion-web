@@ -10,4 +10,5 @@ return [
     'user'    => 'root',        // Usuario
     'pass'    => '',            // Contraseña
     'charset' => 'utf8mb4',     // Codificación de caracteres
+  'base_url' => '/bookmanager/',  // Ruta base de la aplicación
 ];
