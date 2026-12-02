@@ -122,16 +122,14 @@ require __DIR__ . '/../../includes/header.php';
                     </select>
                 </div>
 
-                <div class="col-12">
+                              <div class="col-12">
                     <label for="notas" class="form-label">Notas</label>
                     <textarea class="form-control" id="notas" name="notas" rows="3"
                               maxlength="255"><?= htmlspecialchars($datos['notas']) ?></textarea>
                 </div>
             </div>
 
-                        </div>
-
-            <div class="mt-4">
+    <div class="mt-4">
                 <button type="submit" class="btn btn-primary">
                     <i class="fas fa-save me-1"></i>Guardar cambios
                 </button>

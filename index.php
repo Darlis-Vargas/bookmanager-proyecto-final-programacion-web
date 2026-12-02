@@ -1,4 +1,4 @@
-]<?php
+<?php
 /**
  * Página de inicio del sistema BookManager.
  */

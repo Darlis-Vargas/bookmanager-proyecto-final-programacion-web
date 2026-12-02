@@ -21,7 +21,7 @@ function claseMenu(string $seccion, string $activa): string
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <title><?= htmlspecialchars($tituloPagina) ?> · BookManager</title>
-  <link rel="icon" type="image/svg+xml" href="<?= $baseUrl ?>assets/img/favicon.svg">
+    <link rel="icon" type="image/svg+xml" href="<?= $baseUrl ?>assets/img/favicon.svg?v=2">
     <link href="<?= $baseUrl ?>assets/css/styles.css" rel="stylesheet">
     <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
 </head>
