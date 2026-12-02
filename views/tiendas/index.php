@@ -7,14 +7,16 @@ require __DIR__ . '/../../config/database.php';
 require __DIR__ . '/../../models/Tienda.php';
 
 $tiendaModel = new Tienda((new Database())->getConnection());
-$tiendas     = $tiendaModel->getAll();
+$busqueda    = trim($_GET['q'] ?? '');
+$tiendas     = $tiendaModel->getAll($busqueda);
 
 // Mensajes de resultado de las operaciones
 $mensajes = [
-    'creada'      => ['success', 'La tienda se registró correctamente.'],
-    'actualizada' => ['success', 'La tienda se actualizó correctamente.'],
-    'eliminada'   => ['success', 'La tienda se eliminó correctamente.'],
-    'no_existe'   => ['warning', 'La tienda solicitada no existe.'],
+    'creada'          => ['success', 'La tienda se registró correctamente.'],
+    'actualizada'     => ['success', 'La tienda se actualizó correctamente.'],
+    'eliminada'       => ['success', 'La tienda se eliminó correctamente.'],
+    'no_existe'       => ['warning', 'La tienda solicitada no existe.'],
+    'con_referencias' => ['danger', 'No se puede eliminar la tienda porque tiene registros relacionados.'],
 ];
 $mensaje = $mensajes[$_GET['msg'] ?? ''] ?? null;
 
@@ -43,8 +45,29 @@ require __DIR__ . '/../../includes/header.php';
         </a>
     </div>
     <div class="card-body">
+        <form method="get" class="row g-2 mb-3">
+            <div class="col-md-6">
+                <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-search"></i></span>
+                    <input type="search" class="form-control" name="q"
+                           placeholder="Buscar por código, nombre o ciudad"
+                           value="<?= htmlspecialchars($busqueda) ?>">
+                </div>
+            </div>
+            <div class="col-auto">
+                <button type="submit" class="btn btn-primary">Buscar</button>
+                <?php if ($busqueda !== ''): ?>
+                    <a href="index.php" class="btn btn-outline-secondary">Limpiar</a>
+                <?php endif; ?>
+            </div>
+        </form>
+
         <?php if (empty($tiendas)): ?>
-            <p class="text-muted mb-0">No hay tiendas registradas.</p>
+            <p class="text-muted mb-0">
+                <?= $busqueda !== ''
+                    ? 'No se encontraron tiendas que coincidan con "' . htmlspecialchars($busqueda) . '".'
+                    : 'No hay tiendas registradas.' ?>
+            </p>
         <?php else: ?>
             <div class="table-responsive">
                 <table class="table table-striped table-hover align-middle">

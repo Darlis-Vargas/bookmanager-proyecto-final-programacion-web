@@ -26,13 +26,26 @@ class Tienda
         $this->db = $db;
     }
 
-    // Devuelve todas las tiendas ordenadas por nombre
-    public function getAll(): array
+       // Devuelve las tiendas ordenadas por nombre, filtradas opcionalmente por un texto
+    public function getAll(string $busqueda = ''): array
     {
-        $stmt = $this->db->prepare('SELECT * FROM tiendas ORDER BY nombre_tienda');
-        $stmt->execute();
+        $sql        = 'SELECT * FROM tiendas';
+        $parametros = [];
+
+        if ($busqueda !== '') {
+            $texto      = "%{$busqueda}%";
+            $sql       .= ' WHERE id_tienda LIKE :b1 OR nombre_tienda LIKE :b2 OR ciudad LIKE :b3';
+            $parametros = [':b1' => $texto, ':b2' => $texto, ':b3' => $texto];
+        }
+
+        $sql .= ' ORDER BY nombre_tienda';
+
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute($parametros);
         return $stmt->fetchAll();
     }
+
+
 
     // Devuelve una tienda por su código o null si no existe
     public function getById(string $id): ?array
