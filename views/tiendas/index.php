@@ -1,0 +1,94 @@
+<?php
+/**
+ * Listado de tiendas.
+ */
+
+require __DIR__ . '/../../config/database.php';
+require __DIR__ . '/../../models/Tienda.php';
+
+$tiendaModel = new Tienda((new Database())->getConnection());
+$tiendas     = $tiendaModel->getAll();
+
+// Mensajes de resultado de las operaciones
+$mensajes = [
+    'creada'      => ['success', 'La tienda se registró correctamente.'],
+    'actualizada' => ['success', 'La tienda se actualizó correctamente.'],
+    'eliminada'   => ['success', 'La tienda se eliminó correctamente.'],
+    'no_existe'   => ['warning', 'La tienda solicitada no existe.'],
+];
+$mensaje = $mensajes[$_GET['msg'] ?? ''] ?? null;
+
+$tituloPagina = 'Tiendas';
+$paginaActiva = 'tiendas';
+require __DIR__ . '/../../includes/header.php';
+?>
+<h1 class="mt-4">Tiendas</h1>
+<ol class="breadcrumb mb-4">
+    <li class="breadcrumb-item"><a href="<?= $baseUrl ?>index.php">Inicio</a></li>
+    <li class="breadcrumb-item active">Tiendas</li>
+</ol>
+
+<?php if ($mensaje): ?>
+    <div class="alert alert-<?= $mensaje[0] ?> alert-dismissible fade show" role="alert">
+        <?= $mensaje[1] ?>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+    </div>
+<?php endif; ?>
+
+<div class="card mb-4">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <span><i class="fas fa-store me-1"></i>Listado de tiendas (<?= count($tiendas) ?>)</span>
+        <a href="crear.php" class="btn btn-primary btn-sm">
+            <i class="fas fa-plus me-1"></i>Nueva tienda
+        </a>
+    </div>
+    <div class="card-body">
+        <?php if (empty($tiendas)): ?>
+            <p class="text-muted mb-0">No hay tiendas registradas.</p>
+        <?php else: ?>
+            <div class="table-responsive">
+                <table class="table table-striped table-hover align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Código</th>
+                            <th>Nombre</th>
+                            <th>Dirección</th>
+                            <th>Ciudad</th>
+                            <th>Estado</th>
+                            <th>País</th>
+                            <th>C. postal</th>
+                            <th>Términos</th>
+                            <th class="text-center">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php foreach ($tiendas as $t): ?>
+                            <tr>
+                                <td><?= htmlspecialchars($t['id_tienda']) ?></td>
+                                <td><?= htmlspecialchars($t['nombre_tienda']) ?></td>
+                                <td><?= htmlspecialchars($t['direcc_tienda']) ?></td>
+                                <td><?= htmlspecialchars($t['ciudad']) ?></td>
+                                <td><?= htmlspecialchars($t['estado']) ?></td>
+                                <td><?= htmlspecialchars($t['pais']) ?></td>
+                                <td><?= htmlspecialchars($t['cod_postal']) ?></td>
+                                <td><?= htmlspecialchars($t['terminos']) ?></td>
+                                <td class="text-center text-nowrap">
+                                    <a href="editar.php?id=<?= urlencode($t['id_tienda']) ?>"
+                                       class="btn btn-warning btn-sm" title="Editar">
+                                        <i class="fas fa-pen"></i>
+                                    </a>
+                                    <a href="eliminar.php?id=<?= urlencode($t['id_tienda']) ?>"
+                                       class="btn btn-danger btn-sm" title="Eliminar">
+                                        <i class="fas fa-trash"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
+            </div>
+        <?php endif; ?>
+    </div>
+</div>
+
+<?php require __DIR__ . '/../../includes/footer.php'; ?>
